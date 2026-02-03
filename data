@@ -1,0 +1,117 @@
+# Generate data
+def data()
+    # add Gaussian white noise
+    def wgn(x, snr)
+        snr = 10  (snr  10.0)
+        xpower = np.sum(x  2)  len(x)
+        npower = xpower  snr
+        noise = np.random.randn(len(x))  np.sqrt(npower)
+        return noise
+
+    length = 2400
+    snr = 25
+    exd_length = int(0.5  length)
+    mode = 'symmetric'
+    x_train = np.empty([length + 2  exd_length, 1])
+    y_train = np.empty([2  length, 1])
+    t = np.linspace(0, 6, length)
+
+    # dataset1
+    for j in range(5, 15)
+        x1 = np.cos(j  np.pi  t)
+        x2 = np.cos((j + 1.5)  np.pi  t)
+        tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+        x_train = np.c_[x_train, tmp_x]
+        y_train = np.c_[y_train, np.r_[x2, x1]]
+        tmp_x = pywt.pad(x2, exd_length, mode)
+        x_train = np.c_[x_train, tmp_x]
+        y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+        x2 = np.cos((j + 1.5)  np.pi  t + t  t + np.cos(t))
+        tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+        x_train = np.c_[x_train, tmp_x]
+        y_train = np.c_[y_train, np.r_[x2, x1]]
+        tmp_x = pywt.pad(x2, exd_length, mode)
+        x_train = np.c_[x_train, tmp_x]
+        y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+        for i in range(2, 20)
+            x2 = np.cos(j  i  np.pi  t)
+            tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+            x_train = np.c_[x_train, tmp_x]
+            y_train = np.c_[y_train, np.r_[x2, x1]]
+            tmp_x = pywt.pad(x2, exd_length, mode)
+            x_train = np.c_[x_train, tmp_x]
+            y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+            x2 = np.cos(j  i  np.pi  t + t  t + np.cos(t))
+            tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+            x_train = np.c_[x_train, tmp_x]
+            y_train = np.c_[y_train, np.r_[x2, x1]]
+            tmp_x = pywt.pad(x2, exd_length, mode)
+            x_train = np.c_[x_train, tmp_x]
+            y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+
+    # # dataset2
+    # for j in range(5, 15)
+    #     x1 = np.cos(j  np.pi  t)
+    #     x2 = np.cos((j + 1.5)  np.pi  t)
+    #     tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+    #     tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #     x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #     y_train = np.c_[y_train, np.r_[x2, x1]]
+    #     tmp_x = pywt.pad(x2, exd_length, mode)
+    #     tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #     x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #     y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+    #     x2 = np.cos((j + 1.5)  np.pi  t + t  t + np.cos(t))
+    #     tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+    #     tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #     x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #     y_train = np.c_[y_train, np.r_[x2, x1]]
+    #     tmp_x = pywt.pad(x2, exd_length, mode)
+    #     tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #     x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #     y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+    #     for i in range(2, 20)
+    #         x2 = np.cos(j  i  np.pi  t)
+    #         tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+    #         tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #         x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #         y_train = np.c_[y_train, np.r_[x2, x1]]
+    #         tmp_x = pywt.pad(x2, exd_length, mode)
+    #         tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #         x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #         y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+    #         x2 = np.cos(j  i  np.pi  t + t  t + np.cos(t))
+    #         tmp_x = pywt.pad(x1 + x2, exd_length, mode)
+    #         tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #         x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #         y_train = np.c_[y_train, np.r_[x2, x1]]
+    #         tmp_x = pywt.pad(x2, exd_length, mode)
+    #         tmp_noise = wgn(tmp_x.reshape(-1), snr)
+    #         x_train = np.c_[x_train, tmp_x + tmp_noise]
+    #         y_train = np.c_[y_train, np.r_[x2, 0.0  t]]
+
+    print(x_train.shape, y_train.shape)
+    x_train = np.delete(x_train, 0, axis=1)
+    y_train = np.delete(y_train, 0, axis=1)
+    indices = np.arange(x_train.shape[1])
+    np.random.seed(0)
+    np.random.shuffle(indices)
+    x_sample = x_train[, indices]
+    y_sample = y_train[, indices]
+    train_num = int(0.7  x_sample.shape[1])
+    x_train = x_sample[, train_num]
+    x_test = x_sample[, train_num]
+    y_train = y_sample[, train_num]
+    y_test = y_sample[, train_num]
+    print(x_train.shape, y_train.shape, x_test.shape, y_test.shape)
+
+    x_train = x_train.transpose().reshape(-1, length + 2  exd_length, 1)
+    y_train = y_train.transpose().reshape(-1, 2  length, 1)
+    x_test = x_test.transpose().reshape(-1, length + 2  exd_length, 1)
+    y_test = y_test.transpose().reshape(-1, 2  length, 1)
+    print(x_train.shape, y_train.shape)
+    print(x_train shape, x_train.shape)
+    print(y_train shape, y_train.shape)
+    print(x_test shape, x_test.shape)
+    print(y_test shape, y_test.shape)
+    return x_train, y_train, x_test, y_test
